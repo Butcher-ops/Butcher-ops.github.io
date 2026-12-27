@@ -62,17 +62,37 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .js section { opacity: 1; transform: none; }
     }
+
+    /* Vehicles */
+    .track { position: relative; height: 96px; overflow: hidden; }
+    .track::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 4px; background: repeating-linear-gradient(90deg, var(--muted) 0 28px, transparent 28px 52px); animation: road .4s linear infinite; }
+    .track svg { position: absolute; bottom: 9px; left: 0; }
+    .car { width: 170px; animation: drive 5s linear infinite; filter: drop-shadow(-18px 0 8px rgba(255,77,94,.5)); }
+    .bike { width: 96px; animation: drive 9s linear infinite; }
+    .wheel { transform-box: fill-box; transform-origin: center; animation: spin .45s linear infinite; }
+    .plane { position: absolute; top: 4%; left: 0; width: 90px; animation: fly 12s linear infinite; }
+    .progress { position: fixed; z-index: 2; top: 0; left: 0; width: 100%; height: 4px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #ffb86b, #ff7eb6, #a78bfa); }
+    @keyframes drive { from { transform: translateX(-200px); } to { transform: translateX(900px); } }
+    @keyframes fly { from { transform: translate(-120px, 40px) rotate(-6deg); } 50% { transform: translate(380px, 0) rotate(0); } to { transform: translate(900px, 30px) rotate(5deg); } }
+    @keyframes road { to { transform: translateX(-52px); } }
+    .track::after { right: -52px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .plane { display: none; } .car, .bike { left: 20px; } }
   </style>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <div class="glow one" aria-hidden="true"></div>
   <div class="glow two" aria-hidden="true"></div>
   <main>
     <header>
       <div class="orb" aria-hidden="true"></div>
+      <svg class="plane" viewBox="0 0 120 50" aria-hidden="true"><path d="M20 22h64q28 3 28 8t-28 6H30L10 12h10l18 10zM56 30L38 48h12l32-18z" fill="#e6edf3"/></svg>
       <h1>Harish</h1>
       <p class="headline">Learning Python and building <em>useful things</em></p>
     </header>
+
+    <div class="track" aria-hidden="true"><svg class="car" viewBox="0 0 220 70"><path d="M8 14h30v8H26l6 18h30l20-14h34l12-8 10 10 24 12 46 10v6H30L18 40z" fill="#ff4d5e"/><path d="M188 52h28v8h-28z" fill="#ffb86b"/><circle cx="112" cy="20" r="9" fill="#a78bfa"/><g class="wheel"><circle cx="50" cy="50" r="18" fill="#05070a" stroke="#5b6472" stroke-width="3"/><path d="M38 50H62M50 38V62" stroke="#e6edf3" stroke-width="3"/></g><g class="wheel"><circle cx="170" cy="52" r="16" fill="#05070a" stroke="#5b6472" stroke-width="3"/><path d="M160 52H180M170 42V62" stroke="#e6edf3" stroke-width="3"/></g></svg></div>
 
     <section>
       <h2>About <em>me</em></h2>
@@ -113,11 +133,19 @@
       </div>
     </section>
 
+    <div class="track" aria-hidden="true"><svg class="bike" viewBox="0 0 120 80"><path d="M24 60l22-22h30l20 22M46 38l16 22h34" fill="none" stroke="#a78bfa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 36l16-22 14 14 12 6" fill="none" stroke="#58d5a2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="9" r="9" fill="#ffb86b"/><g class="wheel"><circle cx="24" cy="60" r="16" fill="#05070a" stroke="#5b6472" stroke-width="3"/><path d="M14 60H34M24 50V70" stroke="#e6edf3" stroke-width="3"/></g><g class="wheel"><circle cx="96" cy="60" r="16" fill="#05070a" stroke="#5b6472" stroke-width="3"/><path d="M86 60H106M96 50V70" stroke="#e6edf3" stroke-width="3"/></g></svg></div>
+
     <footer>
       <p>Find me on <a href="https://github.com/Butcher-ops">GitHub</a>.</p>
     </footer>
   </main>
   <script>
+    const bar = document.querySelector(".progress");
+    addEventListener("scroll", () => {
+      const room = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (room > 0 ? scrollY / room : 0) + ")";
+    }, { passive: true });
+
     if ("IntersectionObserver" in window) {
       document.documentElement.classList.add("js");
       const watcher = new IntersectionObserver((entries) => {
