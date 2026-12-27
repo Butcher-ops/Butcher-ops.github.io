@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harish | Portfolio</title>
+  <meta name="description" content="Harish's projects and skills.">
+  <style>
+    :root { --bg: #0d1117; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #9da7b3; --accent: #58d5a2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 64px 20px; }
+    h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); line-height: 1.1; margin: 0 0 8px; }
+    h2 { font-size: 1.3rem; margin: 56px 0 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); }
+    .headline { font-size: 1.2rem; color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .skills li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    article p { color: var(--muted); }
+    .tech { font-size: .85rem; }
+    footer { margin-top: 56px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Harish</h1>
+      <p class="headline">Learning Python and building useful things</p>
+    </header>
+
+    <section>
+      <h2>About me</h2>
+      <p>Hi, I'm Harish. I'm learning Python, Git and GitHub by building small, practical projects. This site is where I share what I make.</p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>Python (learning)</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        <li>VS Code</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="projects">
+        <article>
+          <h3>Expense Tracker</h3>
+          <p>Records daily spending and shows totals by category.</p>
+          <p class="tech">Python</p>
+          <a href="https://github.com/Butcher-ops/expense-tracker">View code</a>
+        </article>
+        <article>
+          <h3>GazeTrail</h3>
+          <p>Draws eye-movement trace lines onto face videos, running locally.</p>
+          <p class="tech">Python, MediaPipe</p>
+          <a href="https://github.com/Butcher-ops/gazetrail">View code</a>
+        </article>
+        <article>
+          <h3>PromptForge</h3>
+          <p>A web app that turns a short idea into a clear, reusable AI prompt.</p>
+          <p class="tech">HTML, CSS, JavaScript</p>
+          <a href="https://github.com/Butcher-ops/promptforge-ai">View code</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>Find me on <a href="https://github.com/Butcher-ops">GitHub</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
