@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harish | Portfolio</title>
   <meta name="description" content="Harish's projects and skills.">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <style>
     :root { --bg: #0d1117; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #9da7b3; --accent: #58d5a2; }
     * { box-sizing: border-box; }
@@ -23,22 +24,63 @@
     article p { color: var(--muted); }
     .tech { font-size: .85rem; }
     footer { margin-top: 56px; color: var(--muted); }
+
+    /* Background glows and floating shape */
+    body { position: relative; overflow-x: hidden; }
+    main { position: relative; z-index: 1; }
+    .glow { position: fixed; width: 60vmax; height: 60vmax; border-radius: 50%; pointer-events: none; filter: blur(40px); animation: drift 16s ease-in-out infinite alternate; }
+    .glow.one { top: -25vmax; left: -20vmax; background: radial-gradient(circle, rgba(255,120,90,.20), transparent 65%); }
+    .glow.two { bottom: -25vmax; right: -20vmax; background: radial-gradient(circle, rgba(140,90,255,.25), transparent 65%); animation-delay: -8s; }
+    header { position: relative; min-height: 70vh; display: flex; flex-direction: column; justify-content: center; }
+    header h1, header .headline { position: relative; z-index: 1; }
+    .orb { position: absolute; right: 0; top: 22%; width: min(34vw, 260px); aspect-ratio: 1; background: radial-gradient(circle at 30% 25%, #fff6d8, #f5b35c 18%, #c2529b 48%, #3b2a7a 75%, #120f2b); box-shadow: 0 0 80px rgba(194,82,155,.45); animation: morph 9s ease-in-out infinite; }
+    em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; background: linear-gradient(90deg, #ffb86b, #ff7eb6, #a78bfa, #ffb86b); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; animation: shine 6s linear infinite; }
+    .headline { font-size: clamp(1.4rem, 4vw, 2rem); max-width: 520px; }
+
+    /* Scroll reveal (only when JavaScript runs) */
+    .js section { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s; }
+    .js section.show { opacity: 1; transform: none; }
+    .js .show .skills li { animation: pop .5s backwards; }
+    .skills li:nth-child(2) { animation-delay: .1s !important; }
+    .skills li:nth-child(3) { animation-delay: .2s !important; }
+    .skills li:nth-child(4) { animation-delay: .3s !important; }
+    article { transition: transform .3s, border-color .3s, box-shadow .3s; }
+    article:hover, article:focus-within { transform: translateY(-8px); border-color: #a78bfa; box-shadow: 0 12px 40px rgba(167,139,250,.25); }
+
+    @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+    @keyframes morph {
+      0%, 100% { border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%; transform: translateY(0) rotate(0); }
+      50% { border-radius: 60% 40% 35% 65% / 60% 55% 45% 40%; transform: translateY(-24px) rotate(12deg); }
+    }
+    @keyframes shine { to { background-position: -200% center; } }
+    @keyframes pop { from { opacity: 0; transform: scale(.5); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+    header h1 { animation: rise .8s backwards; }
+    header .headline { animation: rise .8s .25s backwards; }
+    @media (max-width: 640px) { .orb { top: 2%; width: 150px; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js section { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="glow one" aria-hidden="true"></div>
+  <div class="glow two" aria-hidden="true"></div>
   <main>
     <header>
+      <div class="orb" aria-hidden="true"></div>
       <h1>Harish</h1>
-      <p class="headline">Learning Python and building useful things</p>
+      <p class="headline">Learning Python and building <em>useful things</em></p>
     </header>
 
     <section>
-      <h2>About me</h2>
+      <h2>About <em>me</em></h2>
       <p>Hi, I'm Harish. I'm learning Python, Git and GitHub by building small, practical projects. This site is where I share what I make.</p>
     </section>
 
     <section>
-      <h2>Skills</h2>
+      <h2>My <em>skills</em></h2>
       <ul class="skills">
         <li>Python (learning)</li>
         <li>Git</li>
@@ -48,7 +90,7 @@
     </section>
 
     <section>
-      <h2>Projects</h2>
+      <h2>Things I <em>built</em></h2>
       <div class="projects">
         <article>
           <h3>Expense Tracker</h3>
@@ -75,5 +117,16 @@
       <p>Find me on <a href="https://github.com/Butcher-ops">GitHub</a>.</p>
     </footer>
   </main>
+  <script>
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("js");
+      const watcher = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add("show"); watcher.unobserve(entry.target); }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll("section").forEach((section) => watcher.observe(section));
+    }
+  </script>
 </body>
 </html>
